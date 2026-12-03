@@ -47,6 +47,7 @@ a { color: inherit; }
 .part > h2 { font-size: 1.7rem; }
 .part > h2 small { display: block; font-family: var(--body); font-size: .9rem; color: var(--muted); margin-top: 2px; }
 .forest > h2 { color: var(--forest); }
+.school > h2 { color: var(--c7); }
 .shop { margin-top: 22px; }
 .shop h3 { display: flex; align-items: center; gap: 8px; font-family: var(--body); font-weight: 700; font-size: .95rem; color: var(--muted); }
 .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
@@ -146,6 +147,8 @@ a { color: inherit; }
       : '<p class="note">계정숲 노래와 숲 안내 소리를 준비하고 있어요.</p>';
     h += '</section>';
 
+    var sc = S.filter(function (s) { return s.part === 'school'; });
+    if (sc.length) h += '<section class="part school"><h2>자인중 소리<small>3부 · 학교에서 나는 소리</small></h2><div class="rows">' + sc.map(row).join('') + '</div></section>';
     var tg = S.filter(function (s) { return s.part === 'together'; });
     if (tg.length) h += '<section class="part"><h2>함께 부르는 노래</h2><div class="rows" style="margin-top:14px">' + tg.map(row).join('') + '</div></section>';
     home.innerHTML = h;
@@ -155,7 +158,7 @@ a { color: inherit; }
     var i = S.indexOf(s), prev = S[i - 1], next = S[i + 1], h = '';
     h += '<a class="back" href="#home">← 자인의 소리</a><br>';
     if (s.shop) h += '<span class="chip"><span class="dot" style="background:var(--' + s.color + ')"></span>' + esc(s.shop) + '</span>';
-    h += '<h1>' + esc(s.title) + '</h1><p class="by">' + (/학년/.test(s.by) ? '글 ' : '') + esc(s.by) + '</p>';
+    h += '<h1>' + esc(s.title) + '</h1><p class="by">' + (/학년|교사/.test(s.by) ? '글 ' : '') + esc(s.by) + '</p>';
     h += '<div class="player">';
     if (s.src) {
       h += '<button class="play" id="playbtn" type="button" aria-label="재생">' + PLAY + '</button>' +
